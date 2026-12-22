@@ -19,15 +19,16 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version: "1.27.x"
+          check-latest: true
           cache: true
 
       - run: go test ./...
       - name: Test without embedded Tailscale
         run: go test -tags notsnet ./...
       - run: go test -race ./...
-      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 ./...
-      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 -tags notsnet ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -tags notsnet ./...
 
       - name: Validate .goreleaser.yaml
         uses: goreleaser/goreleaser-action@v7
@@ -46,7 +47,8 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version: "1.27.x"
+          check-latest: true
           cache: true
 
       - name: GoReleaser
